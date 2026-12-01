@@ -110,8 +110,8 @@ tiers independently, so every pairing can be tested on one machine.
 
 `pkgbuild/` holds the launcher entry, the icon, and a `PKGBUILD` that builds
 the checkout with `bin/build`; `bin/install` builds and installs that
-package. The package in the [Omarchy Package
-Repository](https://github.com/omacom/omarchy-pkgs) has its own recipe,
+package. The package in the [SigmaOS Package
+Repository](https://github.com/omacom/sigmaos-pkgs) has its own recipe,
 `pkgbuilds/gliff`, which builds a release tag and installs the launcher
 entry and the icon from `pkgbuild/`.
 
@@ -132,12 +132,12 @@ and tests pass does CI check that the tag matches the workspace version and
 publish a GitHub release with generated notes. Review and edit those notes
 on GitHub to describe the changes users will notice.
 
-The Omarchy Package Repository watches Gliff's `v*` tags. Its hourly
+The SigmaOS Package Repository watches Gliff's `v*` tags. Its hourly
 unattended update workflow opens a package update PR, builds and tests the
 package for x86_64 and aarch64, and auto-merges it after the required checks
 pass. That merge starts package publishing. No manual version bump in
-`omarchy-pkgs` is needed for a normal release.
+`sigmaos-pkgs` is needed for a normal release.
 
 Verify that the tagged CI run and GitHub release succeeded, then check the
-package update PR and publishing run in `omacom/omarchy-pkgs`. A green
+package update PR and publishing run in `omacom/sigmaos-pkgs`. A green
 source release alone does not mean the package has finished publishing.

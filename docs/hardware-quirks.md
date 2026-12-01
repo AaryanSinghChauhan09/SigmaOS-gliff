@@ -249,7 +249,7 @@ images arrive.
   Hyprland can handle the remove first. The capture thread therefore ends
   with a roundtrip, which blocks until Hyprland has processed the destroys.
 
-## Hyprland with the Lua config (Omarchy)
+## Hyprland with the Lua config (SigmaOS)
 
 `hyprctl keyword` is rejected (`keyword can't work with non-legacy parsers`).
 `hypr-ipc` falls back to `eval hl.monitor({ output = ..., mode = ...,

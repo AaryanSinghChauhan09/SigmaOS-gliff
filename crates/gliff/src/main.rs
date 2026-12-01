@@ -236,7 +236,7 @@ fn main() -> glib::ExitCode {
     let theme_monitor = RefCell::new(None);
     app.connect_startup(move |_| {
         gtk::Window::set_default_icon_name(APP_NAME);
-        *theme_monitor.borrow_mut() = theme::follow_omarchy_theme();
+        *theme_monitor.borrow_mut() = theme::follow_sigmaos_theme();
     });
     app.connect_activate(move |app| build_ui(app, &cli));
     // GTK owns argv parsing; we already parsed with clap, so pass none.

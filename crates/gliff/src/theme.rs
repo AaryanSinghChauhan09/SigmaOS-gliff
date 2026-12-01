@@ -1,5 +1,5 @@
-//! Follow the Omarchy theme. Omarchy 4 keeps the active theme in
-//! `~/.local/state/omarchy/current/theme/`, a directory it swaps atomically
+//! Follow the SigmaOS theme. SigmaOS 4 keeps the active theme in
+//! `~/.local/state/sigmaos/current/theme/`, a directory it swaps atomically
 //! on every theme change, and describes the palette in `colors.toml` there.
 //! When that file exists, its colours are mapped onto the CSS variables that
 //! libadwaita styles every widget from, and the light/dark scheme is forced
@@ -19,17 +19,17 @@ use gtk::prelude::*;
 use gtk4 as gtk;
 use libadwaita as adw;
 
-/// Directory whose `theme` child Omarchy replaces on a theme change.
-fn omarchy_current_dir() -> Option<PathBuf> {
-    std::env::var_os("HOME").map(|h| Path::new(&h).join(".local/state/omarchy/current"))
+/// Directory whose `theme` child SigmaOS replaces on a theme change.
+fn sigmaos_current_dir() -> Option<PathBuf> {
+    std::env::var_os("HOME").map(|h| Path::new(&h).join(".local/state/sigmaos/current"))
 }
 
-/// Start following the Omarchy theme, if this machine has one. The returned
+/// Start following the SigmaOS theme, if this machine has one. The returned
 /// monitor must be kept alive for change detection to keep working.
-pub fn follow_omarchy_theme() -> Option<gio::FileMonitor> {
-    let current = omarchy_current_dir()?;
+pub fn follow_sigmaos_theme() -> Option<gio::FileMonitor> {
+    let current = sigmaos_current_dir()?;
     if !current.is_dir() {
-        tracing::debug!("no Omarchy theme state; using stock Adwaita");
+        tracing::debug!("no SigmaOS theme state; using stock Adwaita");
         return None;
     }
     let display = gtk::gdk::Display::default()?;
@@ -43,7 +43,7 @@ pub fn follow_omarchy_theme() -> Option<gio::FileMonitor> {
 
     let monitor = gio::File::for_path(&current)
         .monitor_directory(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
-        .map_err(|e| tracing::warn!(error = %e, "cannot watch Omarchy theme directory"))
+        .map_err(|e| tracing::warn!(error = %e, "cannot watch SigmaOS theme directory"))
         .ok()?;
     let pending: Rc<RefCell<Option<glib::SourceId>>> = Rc::new(RefCell::new(None));
     let theme_dir = current.join("theme");
@@ -74,7 +74,7 @@ fn apply(provider: &gtk::CssProvider, theme_dir: &Path) {
     let style = adw::StyleManager::default();
     match Palette::load(theme_dir) {
         Some(palette) => {
-            tracing::info!(mode = ?palette.mode, "applying Omarchy theme colours");
+            tracing::info!(mode = ?palette.mode, "applying SigmaOS theme colours");
             style.set_color_scheme(match palette.mode {
                 Mode::Dark => adw::ColorScheme::ForceDark,
                 Mode::Light => adw::ColorScheme::ForceLight,
@@ -82,7 +82,7 @@ fn apply(provider: &gtk::CssProvider, theme_dir: &Path) {
             provider.load_from_string(&palette.css());
         }
         None => {
-            tracing::info!("no Omarchy palette; using stock Adwaita");
+            tracing::info!("no SigmaOS palette; using stock Adwaita");
             style.set_color_scheme(adw::ColorScheme::Default);
             provider.load_from_string("");
         }
@@ -99,7 +99,7 @@ pub enum Mode {
 pub struct Rgb(pub u8, pub u8, pub u8);
 
 impl Rgb {
-    /// Accepts `#rrggbb` only, the form Omarchy's own colour maths requires.
+    /// Accepts `#rrggbb` only, the form SigmaOS's own colour maths requires.
     fn parse(s: &str) -> Option<Rgb> {
         let hex = s.strip_prefix('#')?.as_bytes();
         if hex.len() != 6 || !hex.iter().all(u8::is_ascii_hexdigit) {
@@ -114,7 +114,7 @@ impl Rgb {
         format!("#{:02x}{:02x}{:02x}", self.0, self.1, self.2)
     }
 
-    /// Blend towards `other` by `amount` in 0..=1, like Omarchy's mix_color.
+    /// Blend towards `other` by `amount` in 0..=1, like SigmaOS's mix_color.
     fn mix(self, other: Rgb, amount: f32) -> Rgb {
         let ch = |a: u8, b: u8| (a as f32 * (1.0 - amount) + b as f32 * amount + 0.5) as u8;
         Rgb(
@@ -158,8 +158,8 @@ impl Rgb {
 const BLACK: Rgb = Rgb(0, 0, 0);
 const WHITE: Rgb = Rgb(255, 255, 255);
 
-/// The colours the client needs, resolved from an Omarchy `colors.toml` with
-/// the same fallbacks Omarchy's own `omarchy-theme-color` applies.
+/// The colours the client needs, resolved from an SigmaOS `colors.toml` with
+/// the same fallbacks SigmaOS's own `sigmaos-theme-color` applies.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Palette {
     pub mode: Mode,
@@ -174,7 +174,7 @@ pub struct Palette {
 }
 
 impl Palette {
-    /// Read `colors.toml` from an Omarchy theme directory. `None` when there
+    /// Read `colors.toml` from an SigmaOS theme directory. `None` when there
     /// is no readable palette or it lacks a usable background.
     pub fn load(theme_dir: &Path) -> Option<Palette> {
         let text = fs::read_to_string(theme_dir.join("colors.toml")).ok()?;
@@ -290,9 +290,9 @@ impl Palette {
     }
 }
 
-/// Parse Omarchy's `colors.toml` the way `omarchy-theme-color` does: one
+/// Parse SigmaOS's `colors.toml` the way `sigmaos-theme-color` does: one
 /// `key = value` per line, quotes stripped, anything after the closing quote
-/// (an inline comment) dropped. Keys and values that Omarchy would reject are
+/// (an inline comment) dropped. Keys and values that SigmaOS would reject are
 /// skipped too.
 fn parse_colors(text: &str) -> BTreeMap<String, String> {
     let mut out = BTreeMap::new();
