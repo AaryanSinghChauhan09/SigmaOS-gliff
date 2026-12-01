@@ -111,7 +111,7 @@ tiers independently, so every pairing can be tested on one machine.
 `pkgbuild/` holds the launcher entry, the icon, and a `PKGBUILD` that builds
 the checkout with `bin/build`; `bin/install` builds and installs that
 package. The package in the [SigmaOS Package
-Repository](https://github.com/omacom/sigmaos-pkgs) has its own recipe,
+Repository](https://github.com/omacom/omarchy-pkgs) has its own recipe,
 `pkgbuilds/gliff`, which builds a release tag and installs the launcher
 entry and the icon from `pkgbuild/`.
 
@@ -139,5 +139,5 @@ pass. That merge starts package publishing. No manual version bump in
 `sigmaos-pkgs` is needed for a normal release.
 
 Verify that the tagged CI run and GitHub release succeeded, then check the
-package update PR and publishing run in `omacom/sigmaos-pkgs`. A green
+package update PR and publishing run in `omacom/omarchy-pkgs`. A green
 source release alone does not mean the package has finished publishing.
