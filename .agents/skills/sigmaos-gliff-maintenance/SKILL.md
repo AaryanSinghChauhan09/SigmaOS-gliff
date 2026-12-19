@@ -1,6 +1,6 @@
 ---
 name: sigmaos-gliff-maintenance
-description: Maintain SigmaOS-gliff (sigmaos): Maintain SigmaOS-gliff implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-gliff (sigmaos): Maintain SigmaOS-gliff implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-gliff Maintenance & Parity Skill
