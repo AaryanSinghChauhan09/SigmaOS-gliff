@@ -1,5 +1,6 @@
 [component]
 name = "gliff"
+description = "> Forked from SigmaOS/gliff (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-gliff"
 kind = "component"
 license = "GPL-3.0-or-later"
