@@ -1,6 +1,6 @@
 # SigmaOS-gliff
 
-SigmaOS -gliff component.
+> Forked from SigmaOS/gliff (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
