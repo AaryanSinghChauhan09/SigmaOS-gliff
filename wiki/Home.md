@@ -1,7 +1,5 @@
 # SigmaOS-gliff
 
-> Forked from SigmaOS/gliff (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-gliff` is a SigmaOS component repository. It follows the fleet-wide

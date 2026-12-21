@@ -1,7 +1,5 @@
 # SigmaOS gliff
 
-> Forked from SigmaOS/gliff (MIT). See `SIGMAOS_FORK.md`.
-
 [![CI](https://github.com/SigmaOS/gliff/actions/workflows/ci.yml/badge.svg)](https://github.com/SigmaOS/gliff/actions/workflows/ci.yml)
 
 gliff is a remote desktop for Hyprland. It shows the Hyprland session of
