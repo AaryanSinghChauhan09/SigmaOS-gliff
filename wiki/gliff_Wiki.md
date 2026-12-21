@@ -1,6 +1,6 @@
 # SigmaOS-gliff Component Wiki
 
-SigmaOS SigmaOS-gliff component
+gliff is a remote desktop for Hyprland. It shows the Hyprland session of
 
 ## Overview
 
