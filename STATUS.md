@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Gliff component for SigmaOS
+- **Description:** Remote desktop for Hyprland — streams the local Wayland session to a client
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `gliff` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

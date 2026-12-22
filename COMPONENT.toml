@@ -1,6 +1,6 @@
 [component]
 name = "gliff"
-description = "gliff is a remote desktop for Hyprland. It shows the Hyprland session of"
+description = "Remote desktop for Hyprland — streams the local Wayland session to a client"
 id = "sigmaos-gliff"
 kind = "component"
 license = "GPL-3.0-or-later"

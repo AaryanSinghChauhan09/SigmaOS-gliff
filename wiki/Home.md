@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-gliff` — gliff is a remote desktop for Hyprland. It shows the Hyprland session of. It follows the fleet-wide
+`SigmaOS-gliff` — Remote desktop for Hyprland — streams the local Wayland session to a client. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

@@ -1,6 +1,6 @@
 # SigmaOS-gliff Component Wiki
 
-gliff is a remote desktop for Hyprland. It shows the Hyprland session of
+Remote desktop for Hyprland — streams the local Wayland session to a client
 
 ## Overview
 

@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-gliff
-- **Description:** gliff is a remote desktop for Hyprland. It shows the Hyprland session of
+- **Description:** Remote desktop for Hyprland — streams the local Wayland session to a client
 - **Implementation:** Rust — 61 source file(s), ~36250 LOC + 7 shell script(s), ~682 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
