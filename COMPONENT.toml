@@ -3,6 +3,7 @@ name = "SigmaOS-gliff"
 description = "Remote desktop for Hyprland — streams the local Wayland session to a client"
 id = "sigmaos-gliff"
 kind = "component"
+language = "rust"
 license = "GPL-3.0-or-later"
 
 [component.metadata]
@@ -16,3 +17,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
