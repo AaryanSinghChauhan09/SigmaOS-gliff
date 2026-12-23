@@ -1,5 +1,5 @@
 [component]
-name = "gliff"
+name = "SigmaOS-gliff"
 description = "Remote desktop for Hyprland — streams the local Wayland session to a client"
 id = "sigmaos-gliff"
 kind = "component"
